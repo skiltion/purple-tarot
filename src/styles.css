@@ -54,3 +54,8 @@
 /* Keep upright/reversed labels below the artwork so they never cover card details. */
 .orientation-label{display:table;margin:10px auto 0;padding:7px 12px;border:1px solid rgba(232,205,151,.38);border-radius:999px;background:rgba(48,33,67,.72);color:#f3dba9;font:8px 'DM Mono',monospace;letter-spacing:.08em;line-height:1.4}
 @media(max-width:600px){.orientation-label{font-size:7px;margin-top:8px;padding:6px 9px}}
+
+/* English-only tarot card titles */
+.card-name-en{font-family:Manrope,Arial,sans-serif;font-size:clamp(19px,2.2vw,25px);font-weight:800;letter-spacing:.035em;line-height:1.25;color:#f3e6ff;margin:16px 0 0;text-align:center;text-shadow:0 2px 14px rgba(190,151,245,.2)}
+.reading-card-name-en{font-family:Manrope,Arial,sans-serif!important;font-size:20px!important;font-weight:800!important;letter-spacing:.025em;color:#f1e3ff;margin:8px 0 10px!important}
+@media(max-width:600px){.card-name-en{font-size:clamp(13px,3.7vw,17px);margin-top:12px}.reading-card-name-en{font-size:16px!important}}
