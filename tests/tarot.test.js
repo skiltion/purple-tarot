@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { TAROT_CARDS, TAROT_CATEGORIES, drawTarot } from '../src/lib/tarot.js';
+
+const metrics = {
+  face_ratio: 1.18,
+  left_eye_open: 0.21,
+  right_eye_open: 0.2,
+  left_eye_angle: 2.4,
+  right_eye_angle: -1.8,
+  nose_width: 0.24,
+  mouth_width: 0.39
+};
+
+test('78장의 타로 카드가 구성되어 있다', () => {
+  assert.equal(TAROT_CARDS.length, 78);
+  assert.equal(TAROT_CARDS.filter(card => card.arcana === 'major').length, 22);
+  assert.equal(TAROT_CARDS.filter(card => card.arcana === 'minor').length, 56);
+  assert.equal(new Set(TAROT_CARDS.map(card => card.id)).size, 78);
+});
+
+test('5가지 운세 분야가 제공된다', () => {
+  assert.deepEqual(Object.keys(TAROT_CATEGORIES), ['romance', 'money', 'study', 'relationship', 'overall']);
+});
+
+test('선택한 분야와 얼굴 특징값을 바탕으로 중복 없는 3장을 뽑는다', () => {
+  for (const category of Object.keys(TAROT_CATEGORIES)) {
+    const reading = drawTarot(metrics, category);
+    assert.equal(reading.category.name, TAROT_CATEGORIES[category].name);
+    assert.equal(reading.chosen.length, 3);
+    assert.equal(new Set(reading.chosen.map(card => card.id)).size, 3);
+    assert.ok(reading.chosen.every(card => typeof card.meaning === 'string' && card.meaning.length > 5));
+    assert.ok(reading.chosen.every(card => typeof card.reversed === 'boolean'));
+    assert.ok(reading.score >= 55 && reading.score <= 98);
+  }
+});
+
+test('모든 카드에 실제 카드 이미지 URL과 정·역방향 해석이 있다', () => {
+  assert.ok(TAROT_CARDS.every(card => card.image.startsWith('https://cdn.tarostarot.com/cards/')));
+  assert.ok(TAROT_CARDS.every(card => card.upright && card.reversed));
+});
+
+
+test('같은 얼굴 특징값과 같은 운세 분야는 항상 같은 카드와 방향을 반환한다', () => {
+  for (const category of Object.keys(TAROT_CATEGORIES)) {
+    const first = drawTarot(metrics, category);
+    const second = drawTarot(metrics, category);
+    assert.deepEqual(
+      first.chosen.map(card => [card.id, card.reversed]),
+      second.chosen.map(card => [card.id, card.reversed])
+    );
+    assert.equal(first.score, second.score);
+    assert.equal(first.summary, second.summary);
+  }
+});
+
+test('얼굴 특징값이 같아도 운세 분야가 다르면 분야별로 별도 시드를 사용한다', () => {
+  const romance = drawTarot(metrics, 'romance');
+  const money = drawTarot(metrics, 'money');
+  assert.notDeepEqual(romance.chosen.map(card => card.id), money.chosen.map(card => card.id));
+});
