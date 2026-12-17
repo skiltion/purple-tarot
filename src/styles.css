@@ -59,3 +59,19 @@
 .card-name-en{font-family:Manrope,Arial,sans-serif;font-size:clamp(19px,2.2vw,25px);font-weight:800;letter-spacing:.035em;line-height:1.25;color:#f3e6ff;margin:16px 0 0;text-align:center;text-shadow:0 2px 14px rgba(190,151,245,.2)}
 .reading-card-name-en{font-family:Manrope,Arial,sans-serif!important;font-size:20px!important;font-weight:800!important;letter-spacing:.025em;color:#f1e3ff;margin:8px 0 10px!important}
 @media(max-width:600px){.card-name-en{font-size:clamp(13px,3.7vw,17px);margin-top:12px}.reading-card-name-en{font-size:16px!important}}
+
+/* Camera-first capture screen */
+.camera-only-page{padding-top:28px;padding-bottom:48px}
+.camera-only-page .page-heading{margin-bottom:22px}
+.camera-only-page .page-heading h1{margin:8px 0;font-size:clamp(25px,3.5vw,36px)}
+.camera-only-panel{max-width:1040px;margin:0 auto;padding:14px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(37,26,53,.94),rgba(25,18,38,.96));box-shadow:0 24px 70px rgba(0,0,0,.24)}
+.camera-only-panel .video-wrap{aspect-ratio:16/9;max-height: min(68vh,720px);border-radius:13px}
+.camera-only-panel .camera-actions{justify-content:center;margin-top:14px}
+.camera-only-panel .camera-actions .primary-btn{min-width:240px}
+@media(max-width:600px){.camera-only-page{padding-top:22px}.camera-only-panel{padding:8px;border-radius:14px}.camera-only-panel .video-wrap{aspect-ratio:3/4;max-height:68vh}.camera-only-panel .camera-actions .primary-btn{width:100%;min-width:0}}
+
+/* Short guidance directly below the camera instruction */
+.camera-only-page .camera-guidance-notes{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.camera-only-page .camera-guidance-notes p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.camera-only-page .camera-guidance-notes p+p{color:#cbb5e2}
+@media(max-width:600px){.camera-only-page .camera-guidance-notes p{font-size:12px}}
