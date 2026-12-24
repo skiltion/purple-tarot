@@ -75,3 +75,104 @@
 .camera-only-page .camera-guidance-notes p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
 .camera-only-page .camera-guidance-notes p+p{color:#cbb5e2}
 @media(max-width:600px){.camera-only-page .camera-guidance-notes p{font-size:12px}}
+
+
+/* Readability, compact camera preview, and viewport-based navigation */
+.camera-only-panel{max-width:860px}
+.camera-only-panel .video-wrap{aspect-ratio:16/9;max-height:42vh}
+.camera-only-page{padding-top:16px;padding-bottom:16px}
+.camera-only-page .page-heading{margin-bottom:14px}
+.camera-only-page .page-heading h1{font-size:clamp(28px,3.6vw,38px)}
+.camera-only-page .page-heading>p{font-size:17px;line-height:1.6}
+.camera-only-page .camera-guidance-notes{margin-top:9px;gap:5px}
+.camera-only-page .camera-guidance-notes p{font-size:15px;line-height:1.6}
+.camera-only-panel{padding:12px}
+.camera-only-panel .camera-actions{margin-top:10px}
+.camera-only-panel .camera-actions .primary-btn{font-size:16px;padding:14px 24px}
+
+/* Hide the browser page scrollbar on every step except the tarot reading. */
+html:has(#app main:not(.result-page)),
+body:has(#app main:not(.result-page)){height:100%;overflow:hidden}
+#app:has(main:not(.result-page)){height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#app:has(main:not(.result-page)) .topbar{flex:0 0 auto}
+#app:has(main:not(.result-page)) main{flex:1 1 auto;min-height:0;overflow:hidden}
+#app:has(.home){height:100dvh;min-height:0}
+#app:has(.home) .footer{display:none}
+#app:has(.home) .home{width:min(1200px,calc(100% - 56px));display:flex;flex:1;min-height:0;align-items:stretch}
+#app:has(.home) .hero{width:100%;min-height:0;flex:1;padding:18px 12px 24px;gap:24px}
+#app:has(.home) .hero-visual{height:min(62vh,530px)}
+#app:has(.home) .hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1.22;margin:16px 0}
+#app:has(.home) .hero-copy>p{font-size:16px;line-height:1.8}
+#app:has(.home) .hero-actions{margin-top:24px}
+#app:has(.home) .primary-btn{font-size:16px}
+#app:has(.home) .privacy{font-size:14px}
+
+/* Lift small interface text to a comfortable reading size. */
+.live-tag,.section-label,.eyebrow{font-size:12px}
+.text-btn,.privacy,.hero-copy>p,.page-heading>p,.result-hero>p{font-size:16px}
+.step-track{font-size:12px}
+.step-track b{font-size:13px}
+.subtle,.category-hint,.notice{font-size:14px}
+.category-card p{font-size:13px;line-height:1.7}
+.category-number,.category-card-kicker,.category-card-bottom{font-size:11px}
+.flip-prompt,.flip-progress{font-size:13px}
+.card-position,.orientation,.en-name{font-size:11px}
+.interpretation-list article>div:last-child>span{font-size:12px}
+.interpretation-list p,.summary{font-size:15px;line-height:1.85}
+.disclaimer,.footer p{font-size:13px}
+.footer small{font-size:11px}
+@media(max-width:900px){
+  #app:has(.home) .hero{gap:4px;padding-top:12px;padding-bottom:12px}
+  #app:has(.home) .hero-visual{height:min(48vh,430px)}
+  #app:has(.home) .hero h1{font-size:clamp(34px,5.2vw,48px)}
+}
+@media(max-width:600px){
+  .camera-only-page{padding-top:10px}
+  .camera-only-page .page-heading{margin-bottom:10px}
+  .camera-only-page .page-heading h1{font-size:27px}
+  .camera-only-page .page-heading>p{font-size:15px}
+  .camera-only-page .camera-guidance-notes p{font-size:13px}
+  .camera-only-panel .video-wrap{aspect-ratio:16/9;max-height:36vh}
+  .camera-only-panel{padding:8px}
+  #app:has(.home) .home{width:calc(100% - 30px)}
+  #app:has(.home) .hero{display:flex;flex-direction:column;justify-content:center;gap:0;padding:10px 0 8px}
+  #app:has(.home) .hero-copy{text-align:center;flex:0 0 auto}
+  #app:has(.home) .eyebrow{justify-content:center;font-size:11px}
+  #app:has(.home) .hero h1{font-size:clamp(30px,8vw,39px);line-height:1.2;margin:10px 0}
+  #app:has(.home) .hero-copy>p{font-size:13px;line-height:1.6;margin:8px 0}
+  #app:has(.home) .hero-actions{margin-top:14px;gap:10px;flex-direction:column}
+  #app:has(.home) .hero-actions .primary-btn{padding:12px 18px;font-size:14px}
+  #app:has(.home) .privacy{font-size:12px}
+  #app:has(.home) .hero-visual{height: min(34vh,270px);min-height:190px;width:100%;transform:none;margin:0}
+  #app:has(.home) .hero-cards{transform:scale(.58)}
+  #app:has(.home) .halo-a{width:280px;height:280px}
+  #app:has(.home) .halo-b{width:330px;height:230px}
+  #app:has(.home) .moon{font-size:48px;right:12%;top:0}
+  #app:has(.home) .visual-caption{bottom:0;font-size:9px}
+  .category-card p{font-size:11px}
+  .category-number,.category-card-kicker,.category-card-bottom{font-size:9px}
+  .step-track{font-size:9px}
+  .step-track b{font-size:10px}
+  .summary,.interpretation-list p{font-size:13px}
+}
+/* Tarot readings intentionally retain natural vertical scrolling. */
+html:has(#app .result-page),body:has(#app .result-page){height:auto;overflow-x:hidden;overflow-y:auto}
+#app:has(.result-page){height:auto;min-height:100vh;overflow:visible;display:block}
+#app:has(.result-page) .result-page{overflow:visible}
+
+/* Portrait camera preview: narrower and taller for a natural face framing. */
+.camera-only-panel{max-width:560px}
+.camera-only-panel .video-wrap{
+  width:min(100%, 460px, calc(58vh * .8));
+  aspect-ratio:4/5;
+  max-height:58vh;
+  margin:0 auto;
+}
+@media(max-width:600px){
+  .camera-only-panel{max-width:460px}
+  .camera-only-panel .video-wrap{
+    width:min(100%, 420px, calc(55vh * .8));
+    aspect-ratio:4/5;
+    max-height:55vh;
+  }
+}
