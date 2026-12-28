@@ -176,3 +176,32 @@ html:has(#app .result-page),body:has(#app .result-page){height:auto;overflow-x:h
     max-height:55vh;
   }
 }
+
+/* Camera step: keep the brand header and footer in place while only the center scrolls. */
+html:has(#app .camera-only-page),
+body:has(#app .camera-only-page){height:100%;overflow:hidden}
+#app:has(.camera-only-page){height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#app:has(.camera-only-page) .topbar{flex:0 0 78px}
+#app:has(.camera-only-page) .camera-only-page{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding-top:20px;
+  padding-bottom:28px;
+}
+#app:has(.camera-only-page) .footer{
+  flex:0 0 auto;
+  padding:12px 20px 14px;
+}
+#app:has(.camera-only-page) .footer p{margin:6px 0 4px}
+#app:has(.camera-only-page) .footer small{display:block;line-height:1.45}
+@media(max-width:600px){
+  #app:has(.camera-only-page) .topbar{flex-basis:64px;padding:0 16px}
+  #app:has(.camera-only-page) .camera-only-page{padding-top:16px;padding-bottom:24px}
+  #app:has(.camera-only-page) .footer{padding:9px 14px 11px}
+  #app:has(.camera-only-page) .footer p{font-size:11px;line-height:1.4}
+  #app:has(.camera-only-page) .footer small{font-size:9px}
+}
