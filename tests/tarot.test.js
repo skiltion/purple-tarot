@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { TAROT_CARDS, TAROT_CATEGORIES, TAROT_INTERPRETATION_COUNT, TAROT_POSITIONS, getTarotInterpretation, drawTarot } from '../src/lib/tarot.js';
 
 const metrics = {
@@ -35,8 +37,10 @@ test('선택한 분야와 얼굴 특징값을 바탕으로 중복 없는 3장을
   }
 });
 
-test('모든 카드에 실제 카드 이미지 URL과 정·역방향 해석이 있다', () => {
-  assert.ok(TAROT_CARDS.every(card => card.image.startsWith('https://cdn.tarostarot.com/cards/')));
+test('모든 카드 이미지가 프로젝트 내부에 포함되어 있고 정·역방향 해석이 있다', () => {
+  assert.ok(TAROT_CARDS.every(card => card.image.startsWith('/images/tarot/')));
+  assert.ok(TAROT_CARDS.every(card => existsSync(resolve('public', card.image.slice(1)))));
+  assert.ok(existsSync(resolve('public/images/tarot/LICENSE.txt')));
   assert.ok(TAROT_CARDS.every(card => card.upright && card.reversed));
 });
 

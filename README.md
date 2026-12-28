@@ -17,6 +17,7 @@
 - 카드별 의미와 세 장의 종합 해석 및 조언
 - 해석 조합 자동 검증 테스트
 - PC·모바일 반응형 화면
+- 타로 카드 78장 이미지 파일을 프로젝트 내부에 포함하여 외부 이미지 CDN 없이 제공
 
 ## 실행 방법
 
@@ -28,6 +29,10 @@ npm run dev
 ```
 
 브라우저에서 표시된 주소로 접속합니다. 카메라 기능은 HTTPS 또는 localhost 환경에서 사용할 수 있습니다.
+
+## 카드 이미지 파일
+
+78장의 카드 이미지가 `public/images/tarot/` 폴더에 포함되어 있습니다. 앱은 `/images/tarot/` 경로에서 이미지를 불러오며, 카드 표시를 위해 외부 이미지 CDN에 접속하지 않습니다. Vite 빌드 시 이미지 파일은 배포 산출물에도 함께 복사됩니다.
 
 ## 카드 공개 방식
 
@@ -62,12 +67,23 @@ npm test
 
 ## 타로 카드 데이터 및 이미지 출처
 
-- 카드 체계: 1909년 Rider–Waite–Smith 타로 78장
-- 원본 삽화: Pamela Colman Smith의 1909년 카드 이미지 스캔(퍼블릭 도메인으로 제공되는 자료)
-- 카드 데이터·기본 의미 참고: [Taro's Tarot — Tarot Card Data](https://tarostarot.com/tarot-card-data), CC BY 4.0
-- 출처 표시는 앱 하단에도 표시합니다.
+### 카드 이미지
 
-카드 의미의 한국어 문장은 전통적 카드 상징을 바탕으로 이 프로젝트에서 새로 구성한 오락용 해설입니다. Rider–Waite는 U.S. Games Systems, Inc.의 상표일 수 있으며, 본 프로젝트는 카드 체계를 설명하기 위한 명칭으로만 사용합니다.
+- **카드 체계:** 1909년 Rider–Waite–Smith 타로 78장
+- **원본 삽화:** Pamela Colman Smith가 A. E. Waite의 지시에 따라 그려 1909년 William Rider & Son에서 출판한 카드 삽화의 스캔본입니다.
+- **스캔 출처:** 이미지 묶음에 동봉된 `public/images/tarot/LICENSE.txt`에 따르면, 스캔은 Holly Voley가 2008년 Wikimedia Commons에 올린 자료이며 Taro's Tarot가 검은 테두리를 추가했습니다.
+- **저작권 안내:** 동봉된 이미지 라이선스 안내는 해당 1909년 삽화를 퍼블릭 도메인으로 제공한다고 설명합니다. 이는 1971년 U.S. Games Systems 재채색판과 구별되는 이미지입니다.
+- **이미지 출처 및 라이선스 원문:** [Taro's Tarot — Tarot Card Data](https://tarostarot.com/tarot-card-data) 및 `public/images/tarot/LICENSE.txt`를 확인하세요. 출처 표기는 권장 사항으로 안내되어 있어 앱과 본 README에 표시합니다.
+
+### 카드 데이터 및 해석
+
+- **카드 데이터·기본 의미 참고:** [Taro's Tarot — Tarot Card Data](https://tarostarot.com/tarot-card-data)
+- **라이선스:** Creative Commons Attribution 4.0 International (CC BY 4.0). 카드 데이터의 재사용 시 출처를 표시하고 [라이선스 전문](https://creativecommons.org/licenses/by/4.0/)을 확인하세요.
+- **한국어 해석:** 카드의 전통적인 상징과 기본 의미를 참고하여 이 프로젝트에서 독자적으로 구성한 오락용 해설입니다. 현대 타로 사이트의 한국어 해설 문장을 그대로 복사한 것이 아닙니다. 2,340개 해석은 카드의 핵심 정·역방향 의미를 운세 분야와 스프레드 위치별 규칙에 따라 조합한 결과입니다.
+
+### 상표 안내
+
+Rider–Waite는 U.S. Games Systems, Inc.의 상표일 수 있습니다. 본 프로젝트에서는 타로 카드 체계와 이미지의 출처를 식별하기 위한 설명 목적으로만 해당 명칭을 사용하며, 공식 제휴·후원·승인을 의미하지 않습니다.
 
 ## 안내
 

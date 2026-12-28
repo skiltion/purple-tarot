@@ -44,15 +44,15 @@ const suits = [
 ['swords','소드','Swords','생각과 판단','생각과 대화, 결정과 갈등을 다루는 메시지예요.'],
 ['pentacles','펜타클','Pentacles','현실과 물질','돈과 일상, 공부와 실질적인 성과에 관한 메시지예요.']
 ];
-const cards = major.map((c,i)=>({id:c[0],ko:c[1],name:c[2],arcana:'major',image:`https://cdn.tarostarot.com/cards/${String(i).padStart(2,'0')}-${['TheFool','TheMagician','TheHighPriestess','TheEmpress','TheEmperor','TheHierophant','TheLovers','TheChariot','Strength','TheHermit','WheelOfFortune','Justice','TheHangedMan','Death','Temperance','TheDevil','TheTower','TheStar','TheMoon','TheSun','Judgement','TheWorld'][i]}.webp`,upright:c[3],reversed:c[4],keywords:c[3].split(/[,. ]+/).filter(Boolean).slice(0,4)}));
+const cards = major.map((c,i)=>({id:c[0],ko:c[1],name:c[2],arcana:'major',image:`/images/tarot/${String(i).padStart(2,'0')}-${['TheFool','TheMagician','TheHighPriestess','TheEmpress','TheEmperor','TheHierophant','TheLovers','TheChariot','Strength','TheHermit','WheelOfFortune','Justice','TheHangedMan','Death','Temperance','TheDevil','TheTower','TheStar','TheMoon','TheSun','Judgement','TheWorld'][i]}.webp`,upright:c[3],reversed:c[4],keywords:c[3].split(/[,. ]+/).filter(Boolean).slice(0,4)}));
 for (const [suitId,suitKo,suitEn,theme,context] of suits) {
   ranks.forEach((r,i)=>{
     const n=i+1, fileNum=String(n).padStart(2,'0');
-    cards.push({id:`${suitId}-${fileNum}`,ko:`${suitKo} ${r[0]}`,name:`${r[1]} of ${suitEn}`,arcana:'minor',suit:suitId,image:`https://cdn.tarostarot.com/cards/${suitEn}${fileNum}.webp`,upright:`${r[2]} ${context}`,reversed:`${r[3]} ${context}`,keywords:[theme,r[1]]});
+    cards.push({id:`${suitId}-${fileNum}`,ko:`${suitKo} ${r[0]}`,name:`${r[1]} of ${suitEn}`,arcana:'minor',suit:suitId,image:`/images/tarot/${suitEn}${fileNum}.webp`,upright:`${r[2]} ${context}`,reversed:`${r[3]} ${context}`,keywords:[theme,r[1]]});
   });
 }
 export const TAROT_CARDS = cards;
-export const TAROT_CREDIT = '타로 카드 데이터: Taro’s Tarot (CC BY 4.0). 원본 1909 Rider–Waite–Smith 카드 이미지: 퍼블릭 도메인.';
+export const TAROT_CREDIT = '카드 데이터·기본 의미 참고: Taro’s Tarot (CC BY 4.0). 카드 이미지: 1909년 원본 삽화 스캔, 퍼블릭 도메인 자료. 이미지 출처 및 라이선스는 README를 확인하세요.';
 
 const categories = {
   romance:{name:'연애운',icon:'♡',focus:['cups','the-lovers','the-empress','the-star'],intro:'마음의 흐름과 관계의 가능성을 살펴봅니다.',advice:'상대의 마음을 단정하기보다 솔직한 대화와 존중을 우선해 보세요.'},
