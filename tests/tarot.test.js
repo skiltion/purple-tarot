@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TAROT_CARDS, TAROT_CATEGORIES, drawTarot } from '../src/lib/tarot.js';
+import { TAROT_CARDS, TAROT_CATEGORIES, TAROT_INTERPRETATION_COUNT, TAROT_POSITIONS, getTarotInterpretation, drawTarot } from '../src/lib/tarot.js';
 
 const metrics = {
   face_ratio: 1.18,
@@ -58,4 +58,39 @@ test('얼굴 특징값이 같아도 운세 분야가 다르면 분야별로 별�
   const romance = drawTarot(metrics, 'romance');
   const money = drawTarot(metrics, 'money');
   assert.notDeepEqual(romance.chosen.map(card => card.id), money.chosen.map(card => card.id));
+});
+
+
+test('78장 × 5개 카테고리 × 2방향 × 3개 위치의 해석 2,340개가 모두 준비되어 있다', () => {
+  assert.equal(TAROT_INTERPRETATION_COUNT, 2340);
+  for (const card of TAROT_CARDS) {
+    for (const category of Object.keys(TAROT_CATEGORIES)) {
+      for (const reversed of [false, true]) {
+        for (const position of TAROT_POSITIONS) {
+          const meaning = getTarotInterpretation(card.id, category, reversed, position.id);
+          assert.ok(typeof meaning === 'string' && meaning.length > 30, `${card.id}/${category}/${reversed}/${position.id}`);
+        }
+      }
+    }
+  }
+});
+
+test('같은 카드라도 방향, 카테고리, 카드 위치가 달라지면 해석이 달라진다', () => {
+  const card = TAROT_CARDS.find(item => item.id === 'wands-11');
+  const uprightCurrent = getTarotInterpretation(card.id, 'money', false, 'current');
+  const reversedCurrent = getTarotInterpretation(card.id, 'money', true, 'current');
+  const uprightRomance = getTarotInterpretation(card.id, 'romance', false, 'current');
+  const uprightComing = getTarotInterpretation(card.id, 'money', false, 'coming');
+  const uprightAdvice = getTarotInterpretation(card.id, 'money', false, 'advice');
+  assert.notEqual(uprightCurrent, reversedCurrent);
+  assert.notEqual(uprightCurrent, uprightRomance);
+  assert.notEqual(uprightCurrent, uprightComing);
+  assert.notEqual(uprightCurrent, uprightAdvice);
+});
+
+test('실제 뽑힌 세 카드에는 각 위치에 맞는 카테고리별 해석이 연결된다', () => {
+  const reading = drawTarot(metrics, 'money');
+  assert.deepEqual(reading.chosen.map(card => card.positionId), ['current', 'coming', 'advice']);
+  assert.ok(reading.chosen.every(card => card.meaning.includes('금전운')));
+  assert.ok(reading.chosen.every(card => card.meaning.length > 50));
 });

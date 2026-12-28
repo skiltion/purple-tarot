@@ -63,6 +63,77 @@ const categories = {
 };
 export const TAROT_CATEGORIES = categories;
 
+// 각 카드의 핵심 정·역방향 의미를 카테고리와 스프레드 위치에 맞게 풀어내는 해석 규칙입니다.
+// 카드 선택 알고리즘과는 독립되어 있으며, 동일 카드 조합의 선택 결과에는 영향을 주지 않습니다.
+export const TAROT_POSITIONS = [
+  { id: 'current', label: '현재의 흐름' },
+  { id: 'coming', label: '다가오는 가능성' },
+  { id: 'advice', label: '나에게 필요한 조언' }
+];
+
+const categoryLens = {
+  romance: {
+    subject: '호감의 표현, 서로의 기대, 관계의 속도와 감정적 경계',
+    current: '상대와 나 사이의 감정 교류와 현재 관계에서 반복되는 모습을 살펴보세요.',
+    coming: '새로운 만남이나 관계의 변화가 생긴다면 말보다 꾸준한 태도와 상호 존중을 기준으로 살펴보세요.',
+    advice: '마음을 솔직하게 전하되 상대의 선택도 존중하고, 나의 감정적 경계 역시 지켜주세요.'
+  },
+  money: {
+    subject: '수입과 지출의 균형, 소비 습관, 일과 사업에서 현실적으로 만들 수 있는 기회',
+    current: '현재의 소비 패턴과 자원 배분, 일에서 얻는 보상 사이의 균형을 점검해 보세요.',
+    coming: '새로운 수입원이나 지출 변화의 가능성을 살피되 조건과 위험을 충분히 확인하세요.',
+    advice: '큰 결정을 서두르지 말고 예산과 우선순위를 먼저 정한 뒤 작은 행동부터 실행하세요.'
+  },
+  study: {
+    subject: '학습 계획, 집중력, 반복 연습과 성취를 쌓는 방식',
+    current: '현재 공부 습관과 이해가 잘 되는 부분, 막히는 부분을 구체적으로 구분해 보세요.',
+    coming: '새로운 과제나 평가에서 배운 것을 활용할 기회가 생길 수 있으니 꾸준한 복습을 이어가세요.',
+    advice: '목표를 작게 나누고 매일 실천할 분량을 정해 반복하는 것이 도움이 됩니다.'
+  },
+  relationship: {
+    subject: '대화의 방식, 신뢰, 협력과 서로 존중하는 경계',
+    current: '주변 사람들과 주고받는 말과 행동, 관계에서 느끼는 부담의 균형을 살펴보세요.',
+    coming: '협력하거나 오해를 풀 기회가 생기면 먼저 듣고 사실을 확인하는 태도가 중요해요.',
+    advice: '상대의 입장을 존중하면서도 자신의 생각과 가능한 범위를 분명하게 표현하세요.'
+  },
+  overall: {
+    subject: '일상의 우선순위, 에너지 배분, 주변 상황과 선택의 균형',
+    current: '요즘 가장 많은 에너지를 쓰는 일과 실제로 중요한 일을 비교해 보세요.',
+    coming: '일상에 작은 변화가 생기면 유연하게 대응하고 새롭게 열린 선택지를 살펴보세요.',
+    advice: '모든 일을 한 번에 해결하려 하지 말고 지금 할 수 있는 한 가지에 집중하세요.'
+  }
+};
+
+const positionLead = {
+  current: (categoryName, subject, base, detail) => `${categoryName}의 현재 흐름은 ${subject}와 관련해 이렇게 나타나요. ${base} ${detail}`,
+  coming: (categoryName, subject, base, detail) => `${categoryName}에서 다가오는 가능성은 ${subject}를 통해 살펴볼 수 있어요. ${base} ${detail}`,
+  advice: (categoryName, subject, base, detail) => `${categoryName}에서 지금 필요한 조언은 ${subject}를 다루는 태도예요. ${base} ${detail}`
+};
+
+const interpretationMap = new Map();
+for (const card of cards) {
+  for (const [categoryId, category] of Object.entries(categories)) {
+    const lens = categoryLens[categoryId];
+    for (const reversed of [false, true]) {
+      const orientation = reversed ? 'reversed' : 'upright';
+      const core = reversed ? card.reversed : card.upright;
+      for (const position of TAROT_POSITIONS) {
+        const detail = lens[position.id];
+        const meaning = positionLead[position.id](category.name, lens.subject, core, detail);
+        interpretationMap.set(`${card.id}|${categoryId}|${orientation}|${position.id}`, meaning);
+      }
+    }
+  }
+}
+
+export const TAROT_INTERPRETATION_COUNT = interpretationMap.size;
+export function getTarotInterpretation(cardId, categoryId, reversed, positionId) {
+  const category = categories[categoryId] ? categoryId : 'overall';
+  const orientation = reversed ? 'reversed' : 'upright';
+  const position = TAROT_POSITIONS.some(item => item.id === positionId) ? positionId : 'current';
+  return interpretationMap.get(`${cardId}|${category}|${orientation}|${position}`) || '';
+}
+
 function hashSeed(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function random(seed){let x=seed>>>0;return()=>{x+=0x6D2B79F5;let t=x;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
 export function drawTarot(metrics,categoryId){
@@ -80,7 +151,7 @@ export function drawTarot(metrics,categoryId){
     });
     const total=weights.reduce((a,b)=>a+b,0);let pick=rand()*total,index=0;
     for(;index<weights.length-1;index++){pick-=weights[index];if(pick<=0)break;}
-    const [card]=pool.splice(index,1);const isReversed=rand()<0.28;chosen.push({...card,reversed:isReversed,meaning:isReversed?card.reversed:card.upright,position:['현재의 흐름','다가오는 가능성','나에게 필요한 조언'][slot]});
+    const [card]=pool.splice(index,1);const isReversed=rand()<0.28;const position=TAROT_POSITIONS[slot];chosen.push({...card,reversed:isReversed,meaning:getTarotInterpretation(card.id,categoryId,isReversed,position.id),position:position.label,positionId:position.id});
   }
   const upright=chosen.filter(c=>!c.reversed).length;
   const score=Math.max(55,Math.min(98,68+upright*7+Math.round(rand()*9)));
