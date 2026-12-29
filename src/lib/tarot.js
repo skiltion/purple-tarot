@@ -73,42 +73,33 @@ export const TAROT_POSITIONS = [
 
 const categoryLens = {
   romance: {
-    subject: '호감의 표현, 서로의 기대, 관계의 속도와 감정적 경계',
-    current: '상대와 나 사이의 감정 교류와 현재 관계에서 반복되는 모습을 살펴보세요.',
-    coming: '새로운 만남이나 관계의 변화가 생긴다면 말보다 꾸준한 태도와 상호 존중을 기준으로 살펴보세요.',
-    advice: '마음을 솔직하게 전하되 상대의 선택도 존중하고, 나의 감정적 경계 역시 지켜주세요.'
+    current: '서로의 감정과 관계의 균형을 살펴보세요.',
+    coming: '새로운 변화는 상대의 태도와 진심을 확인하며 맞이하세요.',
+    advice: '솔직하게 표현하되 서로의 경계를 존중하세요.'
   },
   money: {
-    subject: '수입과 지출의 균형, 소비 습관, 일과 사업에서 현실적으로 만들 수 있는 기회',
-    current: '현재의 소비 패턴과 자원 배분, 일에서 얻는 보상 사이의 균형을 점검해 보세요.',
-    coming: '새로운 수입원이나 지출 변화의 가능성을 살피되 조건과 위험을 충분히 확인하세요.',
-    advice: '큰 결정을 서두르지 말고 예산과 우선순위를 먼저 정한 뒤 작은 행동부터 실행하세요.'
+    current: '수입과 지출, 소비 습관을 점검해 보세요.',
+    coming: '기회가 생기면 조건과 위험을 먼저 확인하세요.',
+    advice: '예산을 세우고 작은 실천부터 시작하세요.'
   },
   study: {
-    subject: '학습 계획, 집중력, 반복 연습과 성취를 쌓는 방식',
-    current: '현재 공부 습관과 이해가 잘 되는 부분, 막히는 부분을 구체적으로 구분해 보세요.',
-    coming: '새로운 과제나 평가에서 배운 것을 활용할 기회가 생길 수 있으니 꾸준한 복습을 이어가세요.',
-    advice: '목표를 작게 나누고 매일 실천할 분량을 정해 반복하는 것이 도움이 됩니다.'
+    current: '현재의 공부 습관과 부족한 부분을 확인하세요.',
+    coming: '배운 내용을 복습하며 기회를 준비하세요.',
+    advice: '목표를 작게 나누고 꾸준히 반복하세요.'
   },
   relationship: {
-    subject: '대화의 방식, 신뢰, 협력과 서로 존중하는 경계',
-    current: '주변 사람들과 주고받는 말과 행동, 관계에서 느끼는 부담의 균형을 살펴보세요.',
-    coming: '협력하거나 오해를 풀 기회가 생기면 먼저 듣고 사실을 확인하는 태도가 중요해요.',
-    advice: '상대의 입장을 존중하면서도 자신의 생각과 가능한 범위를 분명하게 표현하세요.'
+    current: '주변과의 대화와 신뢰를 돌아보세요.',
+    coming: '먼저 듣고 오해가 없는지 확인하세요.',
+    advice: '상대를 존중하면서 생각을 분명히 전하세요.'
   },
   overall: {
-    subject: '일상의 우선순위, 에너지 배분, 주변 상황과 선택의 균형',
-    current: '요즘 가장 많은 에너지를 쓰는 일과 실제로 중요한 일을 비교해 보세요.',
-    coming: '일상에 작은 변화가 생기면 유연하게 대응하고 새롭게 열린 선택지를 살펴보세요.',
-    advice: '모든 일을 한 번에 해결하려 하지 말고 지금 할 수 있는 한 가지에 집중하세요.'
+    current: '에너지를 쓰는 일과 중요한 일을 구분하세요.',
+    coming: '작은 변화에도 유연하게 대응하세요.',
+    advice: '지금 할 수 있는 한 가지에 집중하세요.'
   }
 };
 
-const positionLead = {
-  current: (categoryName, subject, base, detail) => `${categoryName}의 현재 흐름은 ${subject}와 관련해 이렇게 나타나요. ${base} ${detail}`,
-  coming: (categoryName, subject, base, detail) => `${categoryName}에서 다가오는 가능성은 ${subject}를 통해 살펴볼 수 있어요. ${base} ${detail}`,
-  advice: (categoryName, subject, base, detail) => `${categoryName}에서 지금 필요한 조언은 ${subject}를 다루는 태도예요. ${base} ${detail}`
-};
+const positionLead = (base, detail) => `${base.split(/[.!?]/)[0]}. ${detail}`;
 
 const interpretationMap = new Map();
 for (const card of cards) {
@@ -119,7 +110,7 @@ for (const card of cards) {
       const core = reversed ? card.reversed : card.upright;
       for (const position of TAROT_POSITIONS) {
         const detail = lens[position.id];
-        const meaning = positionLead[position.id](category.name, lens.subject, core, detail);
+        const meaning = positionLead(core, detail);
         interpretationMap.set(`${card.id}|${categoryId}|${orientation}|${position.id}`, meaning);
       }
     }
@@ -156,6 +147,5 @@ export function drawTarot(metrics,categoryId){
   const upright=chosen.filter(c=>!c.reversed).length;
   const score=Math.max(55,Math.min(98,68+upright*7+Math.round(rand()*9)));
   const focusCards=chosen.map(c=>`${c.ko}${c.reversed?' 역방향':' 정방향'}`).join(' · ');
-  const summary=`${category.name}에서는 ${chosen[0].ko} 카드가 보여주는 현재의 흐름을 이해하고, ${chosen[1].ko} 카드가 상징하는 가능성을 살펴보는 것이 중요해요. 마지막 ${chosen[2].ko} 카드는 지금 실천할 조언을 전합니다. 세 장의 메시지는 ${upright>=2?'움직임과 가능성을 살리는 방향':'속도를 조절하고 상황을 차분히 살피는 방향'}으로 읽을 수 있어요.`;
-  return {category,chosen,score,summary,advice:category.advice,focusCards,signature};
+  return {category,chosen,score,advice:category.advice,focusCards,signature};
 }

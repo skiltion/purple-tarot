@@ -54,7 +54,7 @@ test('같은 얼굴 특징값과 같은 운세 분야는 항상 같은 카드와
       second.chosen.map(card => [card.id, card.reversed])
     );
     assert.equal(first.score, second.score);
-    assert.equal(first.summary, second.summary);
+    assert.deepEqual(first.chosen.map(card => card.meaning), second.chosen.map(card => card.meaning));
   }
 });
 
@@ -95,6 +95,6 @@ test('같은 카드라도 방향, 카테고리, 카드 위치가 달라지면 �
 test('실제 뽑힌 세 카드에는 각 위치에 맞는 카테고리별 해석이 연결된다', () => {
   const reading = drawTarot(metrics, 'money');
   assert.deepEqual(reading.chosen.map(card => card.positionId), ['current', 'coming', 'advice']);
-  assert.ok(reading.chosen.every(card => card.meaning.includes('금전운')));
-  assert.ok(reading.chosen.every(card => card.meaning.length > 50));
+  assert.ok(reading.chosen.every(card => card.meaning.length >= 20 && card.meaning.length <= 110));
+  assert.ok(reading.chosen.every(card => !card.meaning.includes('금전운에서는')));
 });
