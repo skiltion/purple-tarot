@@ -272,3 +272,11 @@ html:has(#app .category-page),body:has(#app .category-page){height:100%;overflow
 .scan-hud{position:absolute;z-index:3;bottom:7%;left:10px;right:10px;padding:12px 10px 10px;background:rgba(15,9,25,.58);backdrop-filter:blur(5px);border:1px solid rgba(205,171,255,.2);border-radius:12px}
 .scan-hud .section-label{font-size:9px;letter-spacing:.22em;color:#d7b6ff;margin-bottom:5px}.scan-hud h2{font-size:clamp(15px,2.2vw,21px);margin:0;color:#fff}.scan-hud p{font-size:10px;color:#c9b8df;margin:5px 0 0}
 .camera-actions .primary-btn:disabled{opacity:.8;cursor:wait}
+
+/* Minimal face scan: only the reticle and moving scan light remain. */
+.inline-analysis{background:rgba(9,5,18,.035);}
+.inline-analysis::before{height:2px;box-shadow:0 0 10px 3px rgba(190,143,255,.8),0 0 30px 7px rgba(160,105,255,.38);}
+.scan-reticle{top:50%;width:min(58%,260px);border-color:rgba(220,190,255,.58);background:radial-gradient(ellipse,rgba(181,139,250,.035),transparent 68%);}
+.scan-reticle:before,.scan-reticle:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(214,184,255,.3),transparent);}
+.scan-reticle:after{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px;background:linear-gradient(90deg,transparent,rgba(214,184,255,.3),transparent);}
+@media(max-width:520px){.scan-reticle{width:55%;}}
