@@ -257,3 +257,13 @@ html:has(#app .category-page),body:has(#app .category-page){height:100%;overflow
 /* Result screen refinements: clearer orientation labels and compact disclaimer below actions. */
 .result-page .disclaimer{max-width:760px;margin:12px auto 0;font-size:12px;line-height:1.8;color:#a99bb9;text-align:center}
 @media(max-width:600px){.result-page .disclaimer{font-size:11px;padding:0 8px}}
+
+/* Keep the camera screen visible while the captured frame is analyzed. */
+.inline-analysis{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;background:rgba(15,9,25,.88);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.inline-analysis.is-visible{opacity:1;visibility:visible}
+.inline-analysis .analysis-orbit{width:54px;height:54px;font-size:22px;margin-bottom:2px}
+.inline-analysis h2{font-size:clamp(17px,2.4vw,24px);margin:0;color:#f7efff}
+.inline-analysis>p{font-size:12px;color:#c9b8df;margin:0}
+.inline-analysis .progress-wrap{width:min(420px,90%);margin:4px 0}
+.inline-analysis>small{font-size:10px;color:#a99ab9}
+.camera-actions .primary-btn:disabled{opacity:.8;cursor:wait}
